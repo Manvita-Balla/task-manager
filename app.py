@@ -1,6 +1,10 @@
 from flask import Flask, jsonify
+from database import init_db
 
 app = Flask(__name__)
+
+# Create database tables
+init_db()
 
 @app.route("/")
 def home():
