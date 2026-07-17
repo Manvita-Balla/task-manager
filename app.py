@@ -1,10 +1,18 @@
 from flask import Flask, jsonify
 from database import init_db
 from routes.register import register_bp
+from flask_jwt_extended import JWTManager
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
 
-# Create database tables
+app.config["JWT_SECRET_KEY"] = os.getenv("JWT_SECRET_KEY")
+
+jwt = JWTManager(app)
+
 init_db()
 
 app.register_blueprint(register_bp)
